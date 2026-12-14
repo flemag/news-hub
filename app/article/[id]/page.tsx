@@ -27,15 +27,16 @@ import ScorePanel from "@/components/ScorePanel";
 const TEXT_BODY = "#E8EDF8";
 const TEXT_TITLE = "#F4F6FC";
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
   const list = Array.isArray(articles) ? articles : [];
   return list.map((a) => ({ id: a.id }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const article = getArticleById(params.id);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const article = getArticleById(id);
   if (!article) return { title: "Article introuvable" };
   return {
     title: article.titre,
@@ -43,8 +44,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function ArticlePage({ params }: Props) {
-  const article = getArticleById(params.id);
+export default async function ArticlePage({ params }: Props) {
+  const { id } = await params;
+  const article = getArticleById(id);
   if (!article) notFound();
 
   const accent = categorieAccent(article.categorie);
@@ -281,7 +283,7 @@ export default function ArticlePage({ params }: Props) {
               className="text-base mb-4 leading-relaxed"
               style={{ color: TEXT_BODY }}
             >
-              Synthèse Signal. Pour le détail factuel d'origine :
+              Synthèse Signal. Pour le détail factuel d’origine :
             </p>
             <a
               href={article.source_url}

@@ -3,6 +3,13 @@
  * Source : scripts/generate-articles-index.mjs (npm run prebuild)
  * La veille n'a qu'à déposer data/articles/YYYY-MM-DD.json
  */
+import a_2026_11_17 from "./2026-11-17.json";
+import a_2026_11_16 from "./2026-11-16.json";
+import a_2026_11_15 from "./2026-11-15.json";
+import a_2026_11_15_b from "./2026-11-15-b.json";
+import a_2026_11_14 from "./2026-11-14.json";
+import a_2026_11_13 from "./2026-11-13.json";
+import a_2026_11_12 from "./2026-11-12.json";
 import a_2026_11_11 from "./2026-11-11.json";
 import a_2026_11_10 from "./2026-11-10.json";
 import a_2026_11_09 from "./2026-11-09.json";
@@ -99,6 +106,13 @@ import a_2026_09_22 from "./2026-09-22.json";
 import type { Article } from "@/lib/types";
 
 const MONTH_FILES: Article[][] = [
+  a_2026_11_17 as Article[],
+  a_2026_11_16 as Article[],
+  a_2026_11_15 as Article[],
+  a_2026_11_15_b as Article[],
+  a_2026_11_14 as Article[],
+  a_2026_11_13 as Article[],
+  a_2026_11_12 as Article[],
   a_2026_11_11 as Article[],
   a_2026_11_10 as Article[],
   a_2026_11_09 as Article[],

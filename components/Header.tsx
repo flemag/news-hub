@@ -6,9 +6,12 @@ export default function Header() {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 1000 * 30);
-    return () => clearInterval(t);
+    const raf = requestAnimationFrame(() => setNow(new Date()));
+    return () => {
+      clearInterval(t);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
